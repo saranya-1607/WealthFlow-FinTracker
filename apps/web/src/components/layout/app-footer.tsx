@@ -19,7 +19,7 @@ export function AppFooter() {
             Privacy
           </Link>
           <a
-            href="https://sonnguyenhoang.com"
+            href="https://github.com/saranya-1607"
             target="_blank"
             rel="noopener noreferrer"
             className="underline decoration-muted-foreground/40 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground"
