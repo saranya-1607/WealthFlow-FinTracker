@@ -1,0 +1,51 @@
+```gitignore
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build
+dist/
+.next/
+out/
+build/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vs/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Turbo
+.turbo/
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+test-transactions.csv
+
+# Misc
+*.log
+npm-debug.log*
+
+# Claude Code — local-only settings
+.claude/settings.local.json
+
+# Codex — local-only overrides
+.codex/config.local.toml
+
+# Vercel — local project settings
+.vercel/
+```
+# TypeScript build cache
+*.tsbuildinfo
