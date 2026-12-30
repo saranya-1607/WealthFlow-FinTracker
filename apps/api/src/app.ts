@@ -5,6 +5,7 @@ import { generalLimiter } from "./middleware/rate-limit";
 import { errorHandler } from "./middleware/error-handler";
 import { swaggerSpec, getSwaggerHtml } from "./config/swagger";
 import { env } from "./config/env";
+import { initializeDatabase } from "./services/database-init.service";
 
 // Route imports
 import authRoutes from "./routes/auth.routes";
@@ -31,6 +32,12 @@ app.use(morgan(env.NODE_ENV === "production" ? "combined" : "dev"));
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(generalLimiter);
+
+app.use("/api/v1", (_req, _res, next) => {
+  void initializeDatabase()
+    .then(() => next())
+    .catch(next);
+});
 
 // ---------------------------------------------------------------------------
 // Root redirect → Swagger docs

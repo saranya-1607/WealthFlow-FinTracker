@@ -1,15 +1,10 @@
 import { env } from "./config/env";
-import { connectDB } from "./config/database";
-import { seedDefaultCategories } from "./seeds/categories.seed";
+import { initializeDatabase } from "./services/database-init.service";
 import app from "./app";
 
 async function main() {
   try {
-    // Connect to MongoDB
-    await connectDB();
-
-    // Seed default categories on first run (idempotent)
-    await seedDefaultCategories();
+    await initializeDatabase();
 
     // Start the Express server
     const server = app.listen(env.API_PORT, () => {
