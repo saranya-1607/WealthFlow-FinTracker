@@ -374,11 +374,11 @@ export function createApp(): express.Application {
 if (require.main === module) {
   const configuration = loadEnv();
   const app = createConfiguredApp(configuration);
-  const port = configuration.CONTEXT_PORT;
+  const port = Number(process.env.PORT) || configuration.CONTEXT_PORT || 5300;
 
   void connectDatabase(configuration.MONGODB_URI)
     .then(() => {
-      const server = app.listen(port, () => {
+      const server = app.listen(port, "0.0.0.0", () => {
         logger.info({ port }, "Context Engineering server started");
       });
 
