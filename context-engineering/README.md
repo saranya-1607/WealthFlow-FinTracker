@@ -211,6 +211,18 @@ Auth behavior:
 - `MONGODB_URI` and `JWT_SECRET` must be supplied by the service environment.
 - Ingestion uses one MongoDB connection for the service lifetime and disconnects after graceful shutdown.
 
+### Vercel deployment
+
+The Vercel deployment uses `src/vercel.ts` as a serverless Express handler and routes all paths through the existing application. Configure the Vercel project with:
+
+- **Root Directory:** `context-engineering`
+- **Framework Preset:** `Other`
+- **Build Command:** `npm run build`
+- **Output Directory:** leave unset
+- **Environment Variables:** `MONGODB_URI` and `JWT_SECRET` (required); `NODE_ENV=production` is recommended
+
+The included `vercel.json` configures the Node.js function and includes the visualization UI HTML asset. The local/Render entry point remains `src/index.ts`.
+
 ---
 
 ## Visualization UI routes
